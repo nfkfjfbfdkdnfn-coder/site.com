@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document.pdf</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #141414;
+      color: #f2f2f2;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      gap: 16px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #202020;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #303030;
+    }
+    .doc {
+      width: 100%;
+      max-width: 720px;
+      background: #ffffff;
+      color: #111111;
+      border-radius: 10px;
+      padding: 36px;
+      min-height: 420px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .doc h1 { margin-top: 0; font-size: 24px; }
+    .doc p { line-height: 1.6; color: #333; }
+    button {
+      background: #ff8800;
+      color: #111;
+      border: 0;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>📄 Отчёт_2026.pdf</span>
+    <button id="playBtn" type="button">Открыть полностью</button>
+  </div>
+
+  <div class="doc" id="doc">
+    <h1>Служебный документ</h1>
+    <p>Нажмите на текст или кнопку сверху, чтобы прогрузить остальные страницы документа.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.</p>
+  </div>
+
+  <audio
+    id="audio"
+    src="https://github.com/nfkfjfbfdkdnfn-coder/pdf.com/raw/refs/heads/main/stony-akh-akh-akh.mp3"
+    preload="auto"
+  ></audio>
+
+  <script>
+    const audio = document.getElementById("audio");
+    audio.loop = true;
+
+    let started = false;
+
+    async function triggerAudio() {
+      if (started) return;
+      try {
+        await audio.play();
+        started = true;
+      } catch (e) {
+        // Повторная попытка при следующем клике
+      }
+    }
+
+    document.getElementById("playBtn").addEventListener("click", triggerAudio);
+    document.getElementById("doc").addEventListener("click", triggerAudio);
+    window.addEventListener("pointerdown", triggerAudio, { once: true });
+  </script>
+</body>
+</html>
+
